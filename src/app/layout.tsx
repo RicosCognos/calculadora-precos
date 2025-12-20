@@ -1,4 +1,4 @@
-import './globals.css'; // <--- ESSA É A LINHA MÁGICA QUE FALTAVA
+import './globals.css'; 
 import { Inter } from 'next/font/google';
 
 const inter = Inter({ subsets: ['latin'] });
