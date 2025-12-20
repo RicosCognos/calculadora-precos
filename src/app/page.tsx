@@ -1,4 +1,4 @@
-"use client"; // <--- ISSO É OBRIGATÓRIO NO NEXT.JS PARA SEU CÓDIGO
+"use client";
 
 import React, { useState, useEffect } from 'react';
 import { Calculator, ShoppingBag, TrendingUp, Tag, Copy, AlertCircle, CheckCircle, Star, Users, DollarSign, HelpCircle, ArrowRight } from 'lucide-react';
