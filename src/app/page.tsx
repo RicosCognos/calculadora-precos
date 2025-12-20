@@ -1,13 +1,13 @@
-'use client'
+"use client"; // <--- ISSO É OBRIGATÓRIO NO NEXT.JS PARA SEU CÓDIGO
 
-import { useState, useEffect } from 'react'
-import { Calculator, ShoppingBag, TrendingUp, Tag, Copy, AlertCircle, CheckCircle, Star, Users, DollarSign, HelpCircle, ArrowRight } from 'lucide-react'
+import React, { useState, useEffect } from 'react';
+import { Calculator, ShoppingBag, TrendingUp, Tag, Copy, AlertCircle, CheckCircle, Star, Users, DollarSign, HelpCircle, ArrowRight } from 'lucide-react';
 
 const Card = ({ children, className = "" }) => (
   <div className={`bg-slate-800 rounded-xl shadow-lg border border-slate-700 overflow-hidden ${className}`}>
     {children}
   </div>
-)
+);
 
 const Badge = ({ children, color = "blue" }) => {
   const colors = {
@@ -18,17 +18,17 @@ const Badge = ({ children, color = "blue" }) => {
     yellow: "bg-yellow-900/50 text-yellow-200 border border-yellow-700",
     teal: "bg-teal-900/50 text-teal-200 border border-teal-700",
     red: "bg-red-900/50 text-red-200 border border-red-700", 
-  }
+  };
   return (
     <span className={`px-2 py-0.5 rounded text-xs font-semibold ${colors[color] || colors.blue}`}>
       {children}
     </span>
-  )
-}
+  );
+};
 
 export default function KitPricingCalculator() {
-  const [basePrice, setBasePrice] = useState(49.90)
-  const [productCost, setProductCost] = useState(15.00)
+  const [basePrice, setBasePrice] = useState(49.90);
+  const [productCost, setProductCost] = useState(15.00);
   
   const defaultDiscounts = [
     { qty: 2, discountPct: 0 }, 
@@ -38,16 +38,16 @@ export default function KitPricingCalculator() {
     { qty: 24, discountPct: 28.05, isResale: true }, 
     { qty: 48, discountPct: 34.06, isResale: true }, 
     { qty: 100, discountPct: 39.88, isResale: true } 
-  ]
+  ];
 
-  const [tiers, setTiers] = useState([])
+  const [tiers, setTiers] = useState([]);
 
   useEffect(() => {
     const newTiers = defaultDiscounts.map((tier, index) => {
-      let unitPriceRaw = basePrice * (1 - (tier.discountPct / 100))
-      let unitPrice = Math.floor(unitPriceRaw) + 0.90 
+      let unitPriceRaw = basePrice * (1 - (tier.discountPct / 100));
+      let unitPrice = Math.floor(unitPriceRaw) + 0.90; 
       
-      if (unitPrice > basePrice) unitPrice = basePrice
+      if (unitPrice > basePrice) unitPrice = basePrice;
 
       if (Math.abs(basePrice - 49.90) < 0.1) {
          if (tier.qty === 2) unitPrice = 49.90; 
@@ -65,24 +65,24 @@ export default function KitPricingCalculator() {
          if (tier.qty === 100) unitPrice = 27.90;
       }
 
-      const total = unitPrice * tier.qty
-      const fullPriceTotal = basePrice * tier.qty
-      const savings = fullPriceTotal - total 
-      const resaleProfit = (basePrice - unitPrice) * tier.qty 
+      const total = unitPrice * tier.qty;
+      const fullPriceTotal = basePrice * tier.qty;
+      const savings = fullPriceTotal - total; 
+      const resaleProfit = (basePrice - unitPrice) * tier.qty; 
       
-      const totalCost = productCost * tier.qty
-      const profit = total - totalCost 
-      const margin = (profit / total) * 100
+      const totalCost = productCost * tier.qty;
+      const profit = total - totalCost; 
+      const margin = (profit / total) * 100;
 
-      let rating = { label: 'Consumo (Bom)', color: 'blue', style: 'border-l-4 border-blue-500 bg-blue-900/10' }
+      let rating = { label: 'Consumo (Bom)', color: 'blue', style: 'border-l-4 border-blue-500 bg-blue-900/10' };
       
       if (index === 0) {
-        rating = { label: 'Âncora (Caro)', color: 'red', style: 'border-l-4 border-red-500 bg-red-900/10 opacity-75' }
+        rating = { label: 'Âncora (Caro)', color: 'red', style: 'border-l-4 border-red-500 bg-red-900/10 opacity-75' };
       } else if (tier.isResale) {
         if (tier.qty === 100) {
-           rating = { label: 'SUPER DISTRIBUIDOR', color: 'purple', style: 'border-l-4 border-purple-500 bg-purple-900/20 ring-1 ring-purple-500/30' }
+           rating = { label: 'SUPER DISTRIBUIDOR', color: 'purple', style: 'border-l-4 border-purple-500 bg-purple-900/20 ring-1 ring-purple-500/30' };
         } else {
-           rating = { label: 'Revenda', color: 'teal', style: 'border-l-4 border-teal-500 bg-teal-900/10' }
+           rating = { label: 'Revenda', color: 'teal', style: 'border-l-4 border-teal-500 bg-teal-900/10' };
         }
       }
 
@@ -97,29 +97,30 @@ export default function KitPricingCalculator() {
         margin,
         rating,
         isResale: tier.isResale
-      }
-    })
-    setTiers(newTiers)
-  }, [basePrice, productCost])
+      };
+    });
+    setTiers(newTiers);
+  }, [basePrice, productCost]);
 
   const formatCurrency = (value) => {
-    if (value === undefined || value === null) return "R$ 0,00"
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-  }
+    if (value === undefined || value === null) return "R$ 0,00";
+    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  };
 
   const copyTable = () => {
-    let text = `TABELA DE PREÇOS (BASE R$ ${basePrice.toFixed(2)})\n\n`
+    let text = `TABELA DE PREÇOS (BASE R$ ${basePrice.toFixed(2)})\n\n`;
     tiers.forEach(tier => {
-      text += `[${tier.rating.label.toUpperCase()}] ${tier.qty} un - ${formatCurrency(tier.unitPrice)}/cada (Total: ${formatCurrency(tier.total)})\n`
-    })
-    navigator.clipboard.writeText(text)
-    alert("Tabela copiada!")
-  }
+      text += `[${tier.rating.label.toUpperCase()}] ${tier.qty} un - ${formatCurrency(tier.unitPrice)}/cada (Total: ${formatCurrency(tier.total)})\n`;
+    });
+    navigator.clipboard.writeText(text);
+    alert("Tabela copiada!");
+  };
 
   return (
     <div className="min-h-screen bg-slate-900 p-4 font-sans text-slate-100 selection:bg-indigo-500 selection:text-white">
       <div className="max-w-7xl mx-auto space-y-6">
         
+        {/* Header Dark */}
         <div className="bg-gradient-to-r from-teal-900 to-slate-800 rounded-2xl p-6 text-white shadow-xl border border-teal-500/30">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
@@ -162,8 +163,10 @@ export default function KitPricingCalculator() {
           </div>
         </div>
 
+        {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           
+          {/* Tabela Dark Extendida */}
           <div className="lg:col-span-3 space-y-6">
             <Card className="p-0">
               <div className="p-5 border-b border-slate-700 flex justify-between items-center bg-slate-800">
@@ -233,19 +236,23 @@ export default function KitPricingCalculator() {
               </div>
             </Card>
 
+            {/* Nova Seção Educativa: Margem vs ROI (Visual Limpo) */}
             <Card className="p-6 bg-slate-800/90 border border-slate-600">
                <div className="flex flex-col md:flex-row gap-8">
-                  <div className="md:w-1/4">
+                 {/* Título */}
+                 <div className="md:w-1/4">
                      <div className="flex items-center gap-2 mb-2 text-indigo-400">
                         <HelpCircle className="w-5 h-5" />
                         <span className="text-sm font-bold uppercase tracking-wider">Entenda</span>
                      </div>
                      <h3 className="font-bold text-white text-xl leading-tight">Margem ou ROI?</h3>
                      <p className="text-slate-400 text-sm mt-2">Veja qual número importa para quem.</p>
-                  </div>
+                 </div>
 
-                  <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-8">
+                 {/* Comparativo */}
+                 <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-8">
                      
+                     {/* Margem */}
                      <div>
                         <div className="flex items-center gap-2 mb-3">
                            <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
@@ -257,6 +264,7 @@ export default function KitPricingCalculator() {
                         </div>
                      </div>
 
+                     {/* ROI */}
                      <div>
                         <div className="flex items-center gap-2 mb-3">
                            <span className="bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg shadow-blue-500/20 tracking-wider">ROI</span>
@@ -268,10 +276,11 @@ export default function KitPricingCalculator() {
                         </div>
                      </div>
 
-                  </div>
+                 </div>
                </div>
             </Card>
 
+            {/* Explicação da Estratégia */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Card className="p-5 bg-blue-900/20 border-l-4 border-blue-500">
                 <h3 className="font-bold text-blue-300 mb-2 flex items-center gap-2">
@@ -292,12 +301,15 @@ export default function KitPricingCalculator() {
             </div>
           </div>
 
+          {/* Visual Preview Dark */}
           <div className="lg:col-span-1">
              <div className="sticky top-6 space-y-6">
-                
-                <div>
-                  <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Site (Consumidor)</h3>
-                  
+               
+               {/* Preview Consumidor */}
+               <div>
+                 <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Site (Consumidor)</h3>
+                 
+                 {/* Card Preço Cheio (Kit 2) */}
                    {tiers.length > 0 && (
                      <Card className="border border-red-500/30 p-4 bg-red-900/10 mb-4 opacity-80">
                         <div className="flex justify-between items-center">
@@ -330,39 +342,40 @@ export default function KitPricingCalculator() {
                        </Card>
                     </div>
                   )}
-                </div>
+               </div>
 
-                <div>
-                  <h3 className="text-sm font-bold text-teal-500 uppercase tracking-wider mb-4 border-t border-slate-700 pt-4">Área de Membros/Revenda</h3>
-                  {tiers.length > 6 && (
-                    <Card className="border-2 border-purple-500/50 p-4 bg-purple-900/10 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 bg-purple-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl">
-                           SUPER OFERTA
-                        </div>
-                        <div className="flex justify-between items-center mb-2">
-                           <Badge color="purple">Distribuidor Master</Badge>
-                        </div>
-                        <h4 className="font-bold text-slate-100 text-lg">Lote {tiers[6].qty} Unidades</h4>
-                        <div className="space-y-3 mt-3 text-sm">
-                           <div className="flex justify-between items-center bg-slate-800/50 p-2 rounded">
-                              <span className="text-slate-400">Custo UN:</span>
-                              <span className="text-yellow-400 font-bold text-lg">{formatCurrency(tiers[6].unitPrice)}</span>
-                           </div>
-                           <div className="flex justify-between text-slate-400">
-                              <span>Investimento:</span>
-                              <span className="text-slate-200">{formatCurrency(tiers[6].total)}</span>
-                           </div>
-                           <div className="flex justify-between text-green-300 font-bold border-t border-purple-500/30 pt-2">
-                              <span>Lucro Projetado:</span>
-                              <span className="text-lg">{formatCurrency(tiers[6].resaleProfit)}</span>
-                           </div>
-                        </div>
-                        <button className="w-full mt-3 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-lg transition-colors text-sm shadow-lg shadow-purple-900/50">
-                          QUERO LUCRAR AGORA
-                        </button>
-                    </Card>
-                  )}
-                </div>
+               {/* Preview Revenda */}
+               <div>
+                 <h3 className="text-sm font-bold text-teal-500 uppercase tracking-wider mb-4 border-t border-slate-700 pt-4">Área de Membros/Revenda</h3>
+                 {tiers.length > 6 && (
+                   <Card className="border-2 border-purple-500/50 p-4 bg-purple-900/10 relative overflow-hidden">
+                       <div className="absolute top-0 right-0 bg-purple-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl">
+                          SUPER OFERTA
+                       </div>
+                       <div className="flex justify-between items-center mb-2">
+                          <Badge color="purple">Distribuidor Master</Badge>
+                       </div>
+                       <h4 className="font-bold text-slate-100 text-lg">Lote {tiers[6].qty} Unidades</h4>
+                       <div className="space-y-3 mt-3 text-sm">
+                          <div className="flex justify-between items-center bg-slate-800/50 p-2 rounded">
+                             <span className="text-slate-400">Custo UN:</span>
+                             <span className="text-yellow-400 font-bold text-lg">{formatCurrency(tiers[6].unitPrice)}</span>
+                          </div>
+                          <div className="flex justify-between text-slate-400">
+                             <span>Investimento:</span>
+                             <span className="text-slate-200">{formatCurrency(tiers[6].total)}</span>
+                          </div>
+                          <div className="flex justify-between text-green-300 font-bold border-t border-purple-500/30 pt-2">
+                             <span>Lucro Projetado:</span>
+                             <span className="text-lg">{formatCurrency(tiers[6].resaleProfit)}</span>
+                          </div>
+                       </div>
+                       <button className="w-full mt-3 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-lg transition-colors text-sm shadow-lg shadow-purple-900/50">
+                         QUERO LUCRAR AGORA
+                       </button>
+                   </Card>
+                 )}
+               </div>
 
              </div>
           </div>
@@ -370,5 +383,5 @@ export default function KitPricingCalculator() {
         </div>
       </div>
     </div>
-  )
+  );
 }
