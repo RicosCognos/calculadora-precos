@@ -1,12 +1,12 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import './globals.css'; // <--- ESSA É A LINHA MÁGICA QUE FALTAVA
+import { Inter } from 'next/font/google';
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'] });
 
-export const metadata: Metadata = {
-  title: 'Calculadora de Preços - Kit Varejo & Distribuição',
-  description: 'Simulador de preços para estratégia de varejo e distribuição',
-}
+export const metadata = {
+  title: 'Calculadora de Preços',
+  description: 'Simulador de Varejo e Distribuição',
+};
 
 export default function RootLayout({
   children,
@@ -17,5 +17,5 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body className={inter.className}>{children}</body>
     </html>
-  )
+  );
 }
